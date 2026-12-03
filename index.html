@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#11171a" />
+    <title>Counterfold · Fearless draft room</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="assets/roster.js"></script>
+    <script defer src="engine.js"></script>
+    <script defer src="brief.js"></script>
+    <script defer src="trial-handoff.js"></script>
+    <script defer src="record.js"></script>
+    <script defer src="brief-ui.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="frame mast">
+        <a href="#board" class="brand" aria-label="Counterfold draft board"
+          ><i class="mark" aria-hidden="true"></i>Counterfold</a
+        ><span class="mastline"></span
+        ><span class="context">COACH WORKSPACE</span
+        ><button id="new" class="subtle">New series <b>＋</b></button>
+      </div>
+    </header>
+    <main class="frame">
+      <div class="heading">
+        <div>
+          <div class="overline"><i></i> LEAGUE OF LEGENDS</div>
+          <h1>Fearless draft room<span>.</span></h1>
+        </div>
+        <span id="saved" class="savestate">Local workspace</span>
+      </div>
+      <section id="series" aria-label="Series overview"></section>
+      <section id="load-notice" class="panel" role="status" hidden>
+        <h3 id="load-title"></h3>
+        <p id="load-detail"></p>
+        <button id="download-original" hidden>Download original save</button>
+      </section>
+      <nav aria-label="Workspace views">
+        <button data-view="board">Draft board</button
+        ><button data-view="history">Series history</button
+        ><button data-view="compare">Branch comparison</button>
+        <button data-view="brief">Series brief</button>
+      </nav>
+      <div id="view"></div>
+      <div class="replay-entry">
+        <a class="textbtn" href="judge.html">Try the Game 3 decision →</a>
+        <button id="open-record">Import draft record</button>
+        <button id="open-handoff">Open coach handoff</button>
+        <button id="append-record" hidden>Append next game</button>
+        <button id="restore-append" hidden>Return to pre-append board</button>
+        <button id="open-replay">Open replay</button
+        ><button id="leave-replay" hidden>Return to local board</button>
+      </div>
+      <footer>
+        <b>Counterfold</b
+        ><span
+          >Counterfold isn't endorsed by Riot Games and doesn't reflect the
+          views or opinions of Riot Games or anyone officially involved in
+          producing or managing Riot Games properties. Riot Games, and all
+          associated properties are trademarks or registered trademarks of Riot
+          Games, Inc.</span
+        >
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog">
+        <button class="close" aria-label="Close dialog">×</button>
+      </form>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="status" role="status" aria-live="polite"></div>
+  </body>
+</html>

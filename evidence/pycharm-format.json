@@ -1,0 +1,10 @@
+{
+  "executed": "2026-12-02T16:48:24.0872527+08:00",
+  "product": "PyCharm",
+  "version": "2025.3.1",
+  "build": "253.29346.142",
+  "command": "pycharm64.exe format -allowDefaults scripts/roster.py",
+  "beforeSHA256": "A891C4B89E43DA0B759279F019109DA6B2B447D6CF00563C3D81C6DE3A4618DA",
+  "afterSHA256": "4B5F02916F9EA7D1DCC1838DF0996E00E68A290D3975980CDAD82F6A6CFDBFCF",
+  "exitCode": 0
+}

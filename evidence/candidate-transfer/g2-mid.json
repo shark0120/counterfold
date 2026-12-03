@@ -1,0 +1,21 @@
+{
+  "schema": "counterfold.candidate-handoff/1",
+  "hypothetical": true,
+  "originLine": "A",
+  "position": {
+    "game": 2,
+    "turn": 13,
+    "team": "B",
+    "teamName": "Ember",
+    "action": "ban"
+  },
+  "candidates": [
+    "Azir",
+    "Leblanc"
+  ],
+  "inspectRole": "Mid",
+  "preferred": "Leblanc",
+  "coachReason": "Keep Azir available after this ban. Reassess at our next pick.",
+  "baseReplay": "#cf1=eyJ2IjoxLCJwIjoiMTYuMjMuMSIsIm4iOlsiTm9ydGhzdGFyIiwiRW1iZXIiXSwiYiI6NSwiYSI6IkEiLCJzIjp0cnVlLCJ3IjpbIlZpIiwiU2VqdWFuaSIsIk1hb2thaSIsIlJlbGwiXSwiciI6W1siT3JubiIsIkduYXIiLCJSZW5la3RvbiIsIkpheCJdLFsiVmkiLCJTZWp1YW5pIiwiTWFva2FpIiwiUmVsbCJdLFsiT3JpYW5uYSIsIkFocmkiLCJTeW5kcmEiLCJBemlyIl0sWyJBc2hlIiwiS2Fpc2EiLCJWYXJ1cyIsIlhheWFoIl0sWyJSYWthbiIsIk5hdXRpbHVzIiwiQnJhdW0iLCJSZWxsIl1dLCJsIjpbWyIrQXVyb3JhIiwiK1lvbmUiLCIrS2FsaXN0YSIsIitTa2FybmVyIiwiK1J1bWJsZSIsIitSZW5hdGEiLCIrVmkiLCIrWGF5YWgiLCIrUmFrYW4iLCIrT3JpYW5uYSIsIitLYWlzYSIsIitKYXJ2YW5JViIsIitKYXljZSIsIitQb3BweSIsIitDYW1pbGxlIiwiK0F6aXIiLCIrQWhyaSIsIitPcm5uIiwiK05hdXRpbHVzIiwiK0duYXIiLCI9QSIsIitBdXJvcmEiLCIrWW9uZSIsIitTa2FybmVyIiwiK0xlb25hIiwiK1BvcHB5IiwiK1RyaXN0YW5hIiwiK0FzaGUiLCIrVmFydXMiLCIrU2VqdWFuaSIsIitTeW5kcmEiLCIrRXpyZWFsIiwiK1NvbmEiXSxudWxsXSwiYyI6WzMsMiwxMl19",
+  "checksum": "bfe8b804"
+}

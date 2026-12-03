@@ -1,0 +1,21 @@
+user_id:token	item_id:token	label:float	patch:float	team_result:float	match_id:token	hero_name:token	timestamp:float	action_type:token	hero_action:token	start_time:float	draft_format:token	first_team:float	series_id:token	game_number:float	tournament:token	tier:token	season_phase:token
+synthetic_g1_0	777	0.0	2623	0	synthetic_g1	Yone	1.0	ban	champion_777_ban	0	td20_10.1	0	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_0	72	0.0	2623	0	synthetic_g1	Skarner	3.0	ban	champion_72_ban	0	td20_10.1	0	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_0	888	0.0	2623	0	synthetic_g1	Renata Glasc	5.0	ban	champion_888_ban	0	td20_10.1	0	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_0	498	1.0	2623	0	synthetic_g1	Xayah	7.0	pick	champion_498_pick	0	td20_10.1	0	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_0	497	1.0	2623	0	synthetic_g1	Rakan	8.0	pick	champion_497_pick	0	td20_10.1	0	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_0	59	1.0	2623	0	synthetic_g1	Jarvan IV	11.0	pick	champion_59_pick	0	td20_10.1	0	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_0	126	0.0	2623	0	synthetic_g1	Jayce	12.0	ban	champion_126_ban	0	td20_10.1	0	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_0	164	0.0	2623	0	synthetic_g1	Camille	14.0	ban	champion_164_ban	0	td20_10.1	0	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_0	103	1.0	2623	0	synthetic_g1	Ahri	16.0	pick	champion_103_pick	0	td20_10.1	0	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_0	150	1.0	2623	0	synthetic_g1	Gnar	19.0	pick	champion_150_pick	0	td20_10.1	0	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_1	893	0.0	2623	1	synthetic_g1	Aurora	0.0	ban	champion_893_ban	0	td20_10.1	1	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_1	429	0.0	2623	1	synthetic_g1	Kalista	2.0	ban	champion_429_ban	0	td20_10.1	1	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_1	68	0.0	2623	1	synthetic_g1	Rumble	4.0	ban	champion_68_ban	0	td20_10.1	1	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_1	254	1.0	2623	1	synthetic_g1	Vi	6.0	pick	champion_254_pick	0	td20_10.1	1	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_1	61	1.0	2623	1	synthetic_g1	Orianna	9.0	pick	champion_61_pick	0	td20_10.1	1	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_1	145	1.0	2623	1	synthetic_g1	Kai'Sa	10.0	pick	champion_145_pick	0	td20_10.1	1	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_1	78	0.0	2623	1	synthetic_g1	Poppy	13.0	ban	champion_78_ban	0	td20_10.1	1	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_1	268	0.0	2623	1	synthetic_g1	Azir	15.0	ban	champion_268_ban	0	td20_10.1	1	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_1	516	1.0	2623	1	synthetic_g1	Ornn	17.0	pick	champion_516_pick	0	td20_10.1	1	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
+synthetic_g1_1	111	1.0	2623	1	synthetic_g1	Nautilus	18.0	pick	champion_111_pick	0	td20_10.1	1	synthetic_series	1	Counterfold_synthetic_practice	unknown	synthetic
