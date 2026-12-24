@@ -249,6 +249,30 @@ function activePanel(s) {
     <div class="selection">${selected ? pic(selected) : '<b class="cross">＋</b>'}<span>${selected ? esc(nameOf(selected)) : "Select a champion"}</span></div>
     <button class="primary" id="lock" ${selected ? "" : "disabled"}>Lock ${step.kind}<b>→</b></button></section>`;
 }
+function scanPanel(s) {
+  const step = Draft.turn(s);
+  if (!step) return "";
+  const rows = Brief.scan(s, ids, db.pools);
+  const next = s.games.length + 1;
+  const item = (row) => {
+    const effects = row.roles.map(
+      (r) =>
+        `<span class="${r.left.length ? "" : "emptied"}">${r.role} ${r.before} → ${r.left.length}</span>`,
+    );
+    if (row.lineup && row.lineup.after < row.lineup.before)
+      effects.push(
+        `<span class="emptied">G${next} lineup ${row.lineup.before}/5 → ${row.lineup.after}/5</span>`,
+      );
+    return `<li><button data-champ="${row.id}" aria-pressed="${selected === row.id}">${pic(row.id)}<span>${esc(nameOf(row.id))}</span><small>${effects.join("")}</small></button></li>`;
+  };
+  return `<section class="panel scan"><div class="panelhead"><h3>Pressure scan</h3><span class="minor">G${s.games.length} T${Draft.current(s).moves.length + 1}</span></div>
+  <p>What each ${step.kind} by ${team(step.team)} takes out of the configured role pools. Counts, not a win prediction.</p>
+  ${
+    rows.length
+      ? `<ol>${rows.slice(0, 4).map(item).join("")}</ol>${rows.length > 4 ? `<details><summary>${rows.length - 4} more options</summary><ol>${rows.slice(4).map(item).join("")}</ol></details>` : ""}`
+      : "<p>No configured champion is legal this turn.</p>"
+  }</section>`;
+}
 function reservePanel(s) {
   return `<section class="panel reserves"><div class="panelhead"><h3>Reserve pool</h3><button id="edit-watch" class="textbtn">Edit</button></div>${reserveDetail(s)}</section>`;
 }
@@ -308,7 +332,7 @@ function board(s) {
   <div class="drafttools"><span>${g.moves.length} of 20 turns locked</span><div>${Draft.turn(s) ? '<button id="preview-candidates">Compare candidates</button>' : ""}${!g.moves.length ? '<button id="setup">Set sides & order</button>' : ""}<button id="undo" ${events().length ? "" : "disabled"}>↶ Undo last action</button></div></div>
   <section class="panel pool"><div class="panelhead"><h3>Champion pool</h3><span class="minor" id="pool-count"></span></div>
   <div class="filters"><input id="search" type="search" placeholder="Search champions…" aria-label="Search champions" value="${esc(query)}"><select id="class" aria-label="Champion class">${["All classes", "Assassin", "Fighter", "Mage", "Marksman", "Support", "Tank"].map((c) => `<option ${c === category ? "selected" : ""}>${c}</option>`).join("")}</select><label><input id="used" type="checkbox" ${showUsed ? "checked" : ""}> Show unavailable</label></div><button id="pool-lock" class="primary" hidden></button><div class="poolgrid" id="pool-list"></div></section></div>
-  <aside><div id="active-panel">${activePanel(s)}</div>${reservePanel(s)}<button class="historylink" data-view="history"><b>${Draft.locks(s).length}</b> prior-game Fearless locks <span>→</span></button></aside></div>`;
+  <aside><div id="active-panel">${activePanel(s)}</div>${scanPanel(s)}${reservePanel(s)}<button class="historylink" data-view="history"><b>${Draft.locks(s).length}</b> prior-game Fearless locks <span>→</span></button></aside></div>`;
   renderPool(s);
 }
 function renderHistory(s) {

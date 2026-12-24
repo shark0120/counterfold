@@ -159,6 +159,52 @@ const Brief = (() => {
       nextOpening: game < copy.bestOf ? openingAt(copy, game + 1, pools) : null,
     };
   }
+  // Try every configured champion that is legal now and report which role pools it shrinks.
+  function scan(state, roster, pools) {
+    const step = engine.turn(state);
+    if (!step) return [];
+    const legal = (s, role) =>
+      legalRoleIds([...new Set(pools[role])], engine.availability(s, []));
+    const before = Object.fromEntries(
+      roles.map((role) => [role, legal(state, role)]),
+    );
+    const game = state.games.length;
+    const nextNow =
+      game < state.bestOf ? openingAt(state, game + 1, pools) : null;
+    return [...new Set(roles.flatMap((role) => before[role]))]
+      .map((id) => {
+        const { nextOpening } = previewMove(state, id, roster, pools);
+        return {
+          id,
+          kind: step.kind,
+          roles: roles
+            .filter((role) => before[role].includes(id))
+            .map((role) => ({
+              role,
+              before: before[role].length,
+              left: before[role].filter((other) => other !== id),
+            })),
+          // A ban expires, so only a pick can change the next opening.
+          lineup: nextNow && {
+            before: nextNow.lineup.matched,
+            after: nextOpening.lineup.matched,
+          },
+        };
+      })
+      .sort((x, y) => {
+        const emptied = (row) => row.roles.filter((r) => !r.left.length).length;
+        const lost = (row) =>
+          row.lineup ? row.lineup.before - row.lineup.after : 0;
+        const least = (row) => Math.min(...row.roles.map((r) => r.left.length));
+        return (
+          emptied(y) - emptied(x) ||
+          lost(y) - lost(x) ||
+          least(x) - least(y) ||
+          y.roles.length - x.roles.length ||
+          (x.id < y.id ? -1 : 1)
+        );
+      });
+  }
   function delta(a, b) {
     if (!a || !b || a.status === "unplayed" || b.status === "unplayed")
       return [];
@@ -552,6 +598,7 @@ const Brief = (() => {
     opening,
     previewMove,
     legalRoleIds,
+    scan,
     lineup,
     lineupText,
     delta,

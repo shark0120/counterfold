@@ -1001,6 +1001,11 @@ dialog select {
   }
   .historylink {
     grid-column: 1/-1;
+    order: 2;
+  }
+  .scan {
+    grid-column: 1/-1;
+    order: 1;
   }
   .clock {
     height: 100%;
@@ -1524,4 +1529,42 @@ nav {
   .brief-actions {
     gap: 4px;
   }
+}
+.scan ol {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.scan button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  padding: 7px 9px;
+  text-align: left;
+}
+.scan button img {
+  width: 24px;
+  height: 24px;
+}
+.scan small {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 10px;
+  font: 12px var(--mono);
+  color: var(--mute);
+}
+.scan .emptied {
+  color: var(--red);
+}
+.scan summary {
+  margin-top: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--mute);
 }
