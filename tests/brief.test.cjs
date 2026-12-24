@@ -613,3 +613,63 @@ test("Handoff exports cover the selected opening, team attribution, alternatives
   assert(md.includes("&lt;staff&gt;"));
   assert.match(md, /G2 T10/);
 });
+function judgeOpening() {
+  const hash = require("node:fs")
+    .readFileSync(
+      require("node:path").join(
+        __dirname,
+        "../evidence/record-series/judge-g3-t7.txt",
+      ),
+      "utf8",
+    )
+    .trim()
+    .split("index.html")[1];
+  const { db } = B.unpack(hash, ids);
+  return {
+    db,
+    state: D.checkpoint(D.replay(3, db.branches.A, ids), 3, 6),
+  };
+}
+test("Pressure scan finds the pick that empties Support at G3 T7 and leaves the board alone", () => {
+  const { db, state } = judgeOpening();
+  const original = structuredClone(state);
+  const rows = B.scan(state, ids, db.pools);
+  assert.deepEqual(state, original);
+  assert.equal(rows[0].id, "Rell");
+  assert.deepEqual(
+    rows[0].roles.find((r) => r.role === "Support"),
+    { role: "Support", before: 1, left: [] },
+  );
+  assert.ok(rows.every((row) => row.lineup === null));
+  assert.ok(
+    rows
+      .find((row) => row.id === "Maokai")
+      .roles.every((r) => r.role !== "Support"),
+  );
+});
+test("Pressure scan agrees with playing each option on the practice board", () => {
+  const state = D.replay(5, D.sample(), ids),
+    pools = B.defaults();
+  const rows = B.scan(state, ids, pools);
+  const legal = new Set(
+    B.roles.flatMap((r) => B.legalRoleIds(pools[r], D.availability(state, []))),
+  );
+  assert.deepEqual(new Set(rows.map((r) => r.id)), legal);
+  for (const row of rows) {
+    const after = B.previewMove(state, row.id, ids, pools);
+    for (const r of row.roles)
+      assert.deepEqual(r.left, B.legalRoleIds(pools[r.role], after.availability));
+    assert.equal(row.lineup.after, after.nextOpening.lineup.matched);
+  }
+});
+test("Bans in a scan never change the next opening; a closed draft has nothing to scan", () => {
+  const opening = D.start(3);
+  for (const row of B.scan(opening, ids, B.defaults())) {
+    assert.equal(row.kind, "ban");
+    assert.equal(row.lineup.after, row.lineup.before);
+  }
+  const { db } = judgeOpening();
+  const full = D.replay(3, db.branches.A.slice(0, 21), ids);
+  assert.equal(D.turn(full), null);
+  assert.deepEqual(B.scan(full, ids, db.pools), []);
+});
